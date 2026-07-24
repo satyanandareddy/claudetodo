@@ -25,12 +25,11 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_BASE
-        # Placeholder — Step 5 of the deploy guide sets this to the backend's
-        # public URL, e.g. https://satyanandareddy-claudetodo-backend.onrender.com
-        # (a bare hostname without https:// also works — api.js prepends the
-        # scheme). Read at build time by frontend/src/api.js and baked into the
-        # static bundle, so changing this value triggers a rebuild.
-        value: ""
+        # The deployed frontend calls the deployed backend at this public URL.
+        # (A bare hostname without https:// also works — api.js prepends the
+        # scheme.) Read at build time by frontend/src/api.js and baked into the
+        # static bundle, so changing this value triggers a rebuild on Render.
+        value: "https://satyanandareddy-claudetodo-backend.onrender.com"
     routes:
       - type: rewrite
         source: /*
