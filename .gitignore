@@ -1,0 +1,12 @@
+.venv
+node_modules
+dist/
+__pycache__/
+*.pyc
+
+# Local tooling / scratch dirs (not for the public repo)
+.claude/
+.playwright-mcp/
+
+# SQLite persistence (local, not committed)
+backend/todos.db

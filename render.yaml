@@ -1,0 +1,37 @@
+# Render Blueprint for ClaudeTodo. Deploys two services from this repo:
+#   - backend:  FastAPI web service (Python) serving the REST API
+#   - frontend: React/Vite static site
+#
+# Render's *.onrender.com subdomains are shared globally across all users, so
+# the service names below are prefixed to avoid collisions. If a name is
+# already taken, Render appends a random suffix — when wiring the frontend to
+# the backend (Step 5 of the deploy guide), use the URL shown in the Render
+# dashboard, not the literal name here.
+services:
+  - type: web
+    name: satyanandareddy-claudetodo-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: satyanandareddy-claudetodo-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        # Placeholder — Step 5 of the deploy guide sets this to the backend's
+        # public URL, e.g. https://satyanandareddy-claudetodo-backend.onrender.com
+        # (a bare hostname without https:// also works — api.js prepends the
+        # scheme). Read at build time by frontend/src/api.js and baked into the
+        # static bundle, so changing this value triggers a rebuild.
+        value: ""
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
